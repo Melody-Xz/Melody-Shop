@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melody Shop | Store</title>
+    
+    <meta property="og:title" content="Melody Shop | Store">
+    <meta property="og:description" content="Premium Service - Planes Mensuales y Permanentes">
+    <meta property="og:image" content="https://cdn.nexylight.xyz/files/kcl4y8.jpeg">
+    <meta property="og:url" content="https://melodyshop.com">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --glass: rgba(15, 10, 12, 0.85);
+            --accent: #FFA7D7;
+            --text-main: #ffffff;
+            --text-dim: #e0b0c9;
+            --border: rgba(255, 167, 215, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        body {
+            background: var(--bg) url('https://cdn.nexylight.xyz/files/mg9kgwoa.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: "";
+            position: fixed; inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        header { padding: 50px 20px 30px; text-align: center; }
+
+        .api-icon {
+            width: 115px;
+            height: 115px;
+            border-radius: 35px;
+            margin-bottom: 15px;
+            object-fit: cover;
+            border: 3px solid #000000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 { font-weight: 800; font-size: 2rem; letter-spacing: -1px; text-transform: uppercase; }
+        header span { color: var(--accent); }
+        .premium-text { font-size: 0.7rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; }
+
+        .container { max-width: 800px; width: 95%; margin: 0 auto; padding: 0 20px 40px; flex: 1; }
+
+        .category-wrapper {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-header {
+            padding: 22px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cat-info { display: flex; align-items: center; gap: 12px; }
+        .cat-info i { color: var(--accent); font-size: 1.2rem; }
+        .cat-name { font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; }
+
+        .endpoints-list { 
+            max-height: 0; 
+            overflow: hidden; 
+            padding: 0 20px; 
+            background: rgba(0,0,0,0.15);
+        }
+        
+        .category-wrapper.active .endpoints-list { 
+            max-height: 1500px; 
+            padding-bottom: 20px; 
+            border-top: 1px solid var(--border); 
+        }
+
+        .endpoint-item {
+            margin-top: 12px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .endpoint-item:active {
+            background: rgba(255, 167, 215, 0.1);
+            animation: pulse-pink 0.4s ease-out;
+        }
+
+        @keyframes pulse-pink {
+            0% { box-shadow: 0 0 0 0 rgba(255, 167, 215, 0.4); }
+            100% { box-shadow: 0 0 0 10px rgba(255, 167, 215, 0); }
+        }
+
+        .ep-info h3 { font-size: 1.1rem; font-weight: 700; color: #fff; }
+        .ep-info p { font-size: 0.8rem; color: var(--text-dim); }
+
+        .price-tag {
+            background: var(--accent);
+            color: #000;
+            padding: 8px 22px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 900;
+        }
+
+        .special-item {
+            border: 1px solid var(--accent);
+            background: rgba(255, 167, 215, 0.05);
+        }
+
+        footer { text-align: center; padding: 40px; font-size: 0.85rem; font-weight: 600; margin-top: auto; }
+        .footer-shop { color: var(--accent); }
+        .footer-year { color: #555555; }
+
+        .fa-chevron-down { font-size: 0.9rem; opacity: 0.6; transition: 0.3s; }
+        .category-wrapper.active .fa-chevron-down { transform: rotate(180deg); opacity: 1; color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://cdn.nexylight.xyz/files/kcl4y8.jpeg" class="api-icon">
+        <h1>Melody <span>Shop</span></h1>
+        <div class="premium-text">Premium Service</div>
+    </header>
+
+    <div class="container">
+        
+        <div class="category-wrapper">
+            <div class="category-header" onclick="toggle(this)">
+                <div class="cat-info">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cat-name">Planes Mensuales</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="endpoints-list">
+                <a href="https://wa.me/819095203873?text=Hola%20Melody%20Shop%2C%20me%20gustaría%20pedir%20el%20Plan%20Mensual%20de%201%20Grupo%20por%201%24" class="endpoint-item">
+                    <div class="ep-info"><h3>1 GRUPO</h3><p>Venta mensual</p></div>
+                    <div class="price-tag">1$</div>
+                </a>
+                <a href="https://wa.me/819095203873?text=Hola%20Melody%20Shop%2C%20me%20gustaría%20pedir%20el%20Plan%20Mensual%20de%202%20Grupos%20por%202%24" class="endpoint-item">
+                    <div class="ep-info"><h3>2 GRUPOS</h3><p>Venta mensual</p></div>
+                    <div class="price-tag">2$</div>
+                </a>
+                <a href="https://wa.me/819095203873?text=Hola%20Melody%20Shop%2C%20me%20gustaría%20pedir%20el%20Plan%20Mensual%20de%203%20Grupos%20por%203%24" class="endpoint-item">
+                    <div class="ep-info"><h3>3 GRUPOS</h3><p>Venta mensual</p></div>
+                    <div class="price-tag">3$</div>
+                </a>
+                <a href="https://wa.me/819095203873?text=Hola%20Melody%20Shop%2C%20me%20gustaría%20pedir%20el%20Plan%20Mensual%20de%204%20Grupos%20por%204%24" class="endpoint-item">
+                    <div class="ep-info"><h3>4 GRUPOS</h3><p>Venta mensual</p></div>
+                    <div class="price-tag">4$</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="category-wrapper">
+            <div class="category-header" onclick="toggle(this)">
+                <div class="cat-info">
+                    <i class="fa-solid fa-tags"></i>
+                    <span class="cat-name">Ofertas Permanentes</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="endpoints-list">
+                <a href="https://wa.me/819095203873?text=Hola%20Melody%20Shop%2C%20me%20gustaría%20pedir%20el%20Plan%20Permanente%20de%201%20Grupo%20por%205%24" class="endpoint-item">
+                    <div class="ep-info"><h3>1 GRUPO</h3><p>Acceso de por vida</p></div>
+                    <div class="price-tag">5$</div>
+                </a>
+                <a href="https://wa.me/819095203873?text=Hola%20Melody%20Shop%2C%20me%20gustaría%20pedir%20el%20Plan%20Permanente%20de%202%20Grupos%20por%207%24" class="endpoint-item">
+                    <div class="ep-info"><h3>2 GRUPOS</h3><p>Acceso de por vida</p></div>
+                    <div class="price-tag">7$</div>
+                </a>
+                <a href="https://wa.me/819095203873?text=Hola%20Melody%20Shop%2C%20me%20gustaría%20pedir%20el%20Plan%20Permanente%20de%203%20Grupos%20por%208%24" class="endpoint-item">
+                    <div class="ep-info"><h3>3 GRUPOS</h3><p>Acceso de por vida</p></div>
+                    <div class="price-tag">8$</div>
+                </a>
+                <a href="https://wa.me/819095203873?text=Hola%20Melody%20Shop%2C%20me%20gustaría%20pedir%20el%20Plan%20Permanente%20de%204%20Grupos%20por%209%24" class="endpoint-item">
+                    <div class="ep-info"><h3>4 GRUPOS</h3><p>Acceso de por vida</p></div>
+                    <div class="price-tag">9$</div>
+                </a>
+                <a href="https://wa.me/819095203873?text=Hola%20Melody%20Shop%2C%20me%20gustaría%20pedir%20un%20Plan%20Personalizado%20por%2010%24" class="endpoint-item special-item">
+                    <div class="ep-info"><h3>PERSONALIZADO</h3><p>Configuración exclusiva</p></div>
+                    <div class="price-tag">10$</div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <span class="footer-shop">Melody Shop</span> <span class="footer-year">&copy; 2026</span>
+    </footer>
+
+    <script>
+        function toggle(el) {
+            const wrap = el.parentElement;
+            const isActive = wrap.classList.contains('active');
+            
+            document.querySelectorAll('.category-wrapper').forEach(w => w.classList.remove('active'));
+            
+            if (!isActive) wrap.classList.add('active');
+        }
+    </script>
+</body>
+</html>
